@@ -1,7 +1,9 @@
-The `opentrons-emulation` repository requires that you specify a `configuration.json` file in the root of the
-repository. See `configuration_sample.json` for an example. 
+The `opentrons-emulation` repository requires that you create a file called `configuration.json` in the root of the
+repository. 
 
-## File Format
+See `configuration_sample.json` for an example. 
+
+## Definitions
 
 - `global-settings` - global settings used by all functionality subsets in the repo
   - `default-folder-paths` - folder paths on your local system
@@ -29,3 +31,44 @@ repository. See `configuration_sample.json` for an example.
   - `vm-memory` - the amount of memory in MB to allocate to each vm
   - `vm-cpus` - the number of cpus to allocate to each vm
   - `num-socket-can-networks` - the number of virtual SocketCan networks to create on VM startup
+
+## Example
+
+```json
+{
+    "global-settings": {
+        "default-folder-paths": {
+            "opentrons": "/home/opentrons",
+            "ot3-firmware": "/home/ot3-firmware",
+            "modules": "/home/opentrons-modules"
+        }
+    },
+
+    "emulation-settings": {
+        "source-download-locations": {
+            "heads": {
+                "opentrons": "https://github.com/Opentrons/opentrons/archive/refs/heads/edge.zip",
+                "ot3-firmware": "https://github.com/Opentrons/ot3-firmware/archive/refs/heads/main.zip",
+                "modules": "https://github.com/Opentrons/opentrons-modules/archive/refs/heads/edge.zip"
+            },
+            "commits": {
+                "opentrons": "https://github.com/Opentrons/opentrons/archive/{{commit-sha}}.zip",
+                "ot3-firmware": "https://github.com/Opentrons/ot3-firmware/archive/{{commit-sha}}.zip",
+                "modules": "https://github.com/Opentrons/opentrons-modules/archive/{{commit-sha}}.zip"
+            }
+        }
+    },
+
+    "virtual-machine-settings": {
+        "dev-vm-name": "Development VM",
+        "prod-vm-name": "Production VM",
+        "vm-memory": 4096,
+        "vm-cpus": 2,
+        "num-socket-can-networks": 1
+
+
+    },
+
+    "aws-ecr-settings": {}
+}
+```
