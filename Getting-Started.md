@@ -6,7 +6,7 @@ If you are running on MacOS or Windows you will need to run your system in a Lin
 
 If you are on Linux, you can run your system in either a Virtual Machine or locally
 
-## Required Software
+## Installing Required Software
 
 Download the following software based on how you are running your emulation
 
