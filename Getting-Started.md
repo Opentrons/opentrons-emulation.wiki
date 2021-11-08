@@ -8,6 +8,8 @@ If you are on Linux, you can run your system in either a Virtual Machine or loca
 
 ## Required Software
 
+Download the following software based on how you are running your emulation
+
 ### Running in Virtual Machine (MacOS, Windows, Linux)
 
 - [Virtual Box](https://www.virtualbox.org/wiki/Downloads)
