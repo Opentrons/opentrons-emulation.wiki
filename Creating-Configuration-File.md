@@ -1,7 +1,7 @@
 The `opentrons-emulation` repository requires that you specify a `configuration.json` file in the root of the
 repository. See `configuration_sample.json` for an example. 
 
-**File Format**
+## File Format
 
 - `global-settings` - global settings used by all functionality subsets in the repo
   - `default-folder-paths` - folder paths on your local system
