@@ -1,3 +1,3 @@
-* [Home](https://github.com/Opentrons/opentrons-emulation/wiki/Getting-Started)
+* [Home](https://github.com/Opentrons/opentrons-emulation/wiki/Home)
   * [Getting Started](https://github.com/Opentrons/opentrons-emulation/wiki/Getting-Started)
   * Creating Configuration File
