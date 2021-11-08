@@ -1,6 +1,10 @@
 To get started, figure out how you will be running your emulation and then download the required software. 
 
+## Choosing an Emulation Run Method
+
 If you are running on MacOS or Windows you will need to run your system in a Linux Virtual Machine.
+
+If you are on Linux, you can run your system in either a Virtual Machine or locally
 
 ## Required Software
 
