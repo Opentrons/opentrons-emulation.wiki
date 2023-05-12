@@ -1,4 +1,4 @@
-# opentrons-emulation 
+Welcome to `opentrons-emulation` wiki!
 
 Opentrons has various software emulations of their hardware. 
 
