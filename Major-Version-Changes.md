@@ -29,3 +29,24 @@ Add `opentrons-hardware-source-type` and `opentrons-hardware-source-location` to
   - `latest` - Pull the latest source code for the repository.
   - `<commit-sha>` - A full commit sha to the commit you want to build from
   - `<local-file-path>` - An absolute path to the repository on your local system
+
+## Example
+
+- The monorepo will be pulling the latest source code
+- ot3-firmware will be building from a local version of the repo at `/home/derek-maggio/Documents/repos/ot3-firmware`
+- opentrons-modules will be building from the commit with the sha value of `3aabe310a3fc78968f95fc787168b01cde1ccafc`
+
+```yaml
+system-unique-id: ot3-only
+robot:
+  id: otie
+  hardware: ot3
+  emulation-level: hardware
+  exposed-port: 31950
+  can-server-exposed-port: 9898
+
+monorepo-source: latest
+ot3-firmware-source: /home/derek-maggio/Documents/repos/ot3-firmware
+opentrons-modules-source: 3aabe310a3fc78968f95fc787168b01cde1ccafc
+
+```
