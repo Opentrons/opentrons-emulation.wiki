@@ -30,8 +30,14 @@
     <a href="https://github.com/Opentrons/opentrons-emulation/wiki/Installation">Installation</a> 
   </summary>
 
-- [Basic (VSCode Dev Container)](https://github.com/Opentrons/opentrons-emulation/wiki/Installation#basic-vscode-dev-container)
-- [Advanced (pyenv, poetry, make, local docker)](https://github.com/Opentrons/opentrons-emulation/wiki/Installation#advanced-pyenv-poetry-make-local-docker)
+- [Basic (VSCode Dev Container)](https://github.com/Opentrons/opentrons-emulation/wiki/Installation#basic-vscode-dev-container) 
+- [Advanced Setup (pyenv, poetry, make, local docker)](https://github.com/Opentrons/opentrons-emulation/wiki/Installation#advanced-setup-pyenv-poetry-make-local-docker)
+  - [opentrons-emulation Git Repo](https://github.com/Opentrons/opentrons-emulation/wiki/Installation#opentrons-emulation-git-repo)
+  - [Docker](https://github.com/Opentrons/opentrons-emulation/wiki/Installation#docker)
+  - [Docker-Compose](https://github.com/Opentrons/opentrons-emulation/wiki/Installation#docker-compose)
+  - [Pyenv](https://github.com/Opentrons/opentrons-emulation/wiki/Installation#pyenv)
+  - [Python](https://github.com/Opentrons/opentrons-emulation/wiki/Installation#python)
+  - [Poetry](https://github.com/Opentrons/opentrons-emulation/wiki/Installation#poetry)
 
 </details>
 

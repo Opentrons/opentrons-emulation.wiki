@@ -1,12 +1,10 @@
-# Basic (VSCode Dev Container)
+# Basic Setup (VSCode Dev Container)
 
 TODO: Josh
 
-# Advanced (pyenv, poetry, make, local docker)
+# Advanced Setup (pyenv, poetry, make, local docker)
 
-## Required Software
-
-### `opentrons-emulation` Git Repo
+## `opentrons-emulation` Git Repo
 
 Clone this repository to your system
 
@@ -14,18 +12,18 @@ Clone this repository to your system
 git clone https://github.com/Opentrons/opentrons-emulation.git
 ```
 
-### Docker
+## Docker
 
 1. [Mac Instructions](https://docs.docker.com/desktop/mac/install/)
    1. Make sure that you have rosetta installed if you are running on an M1 Mac, `softwareupdate --install-rosetta`
 2. [Linux Instructions](https://docs.docker.com/engine/install/#server)
 
-### Docker-Compose
+## Docker-Compose
 
 1. Mac Instructions: Installed when you install Docker
 2. [Linux Instructions](https://docs.docker.com/compose/install/)
 
-### Pyenv
+## Pyenv
 
 <details>
 
@@ -103,7 +101,7 @@ git clone https://github.com/Opentrons/opentrons-emulation.git
 
 </details>
 
-### Python
+## Python
 
 1. Run `pyenv install --list` to get a list of all available Python versions.
    1. Choose the latest 3.10 version. For the purpose of this document we will say the latest version is `3.10.8`
@@ -112,7 +110,7 @@ git clone https://github.com/Opentrons/opentrons-emulation.git
    4. Verify that you are running the correct Python version by running `pyenv version`
       1. It should say `3.10.8` (set by /something/something/something/pyenv/version)
 
-#### Common pyenv troubleshooting errors
+### Common pyenv troubleshooting errors
 
 _Problem_
 
@@ -124,7 +122,7 @@ _Soulution_
 
 You need to update pyenv. Follow [these](https://github.com/pyenv/pyenv#upgrading) instructions. Then try again.
 
-### Poetry
+## Poetry
 
 1. [Poetry Installed Globally](https://python-poetry.org/docs/master/#installing-with-the-official-installer)
    1. Run `curl -sSL https://install.python-poetry.org | python3 -`
