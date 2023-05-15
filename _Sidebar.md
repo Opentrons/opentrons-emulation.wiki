@@ -52,7 +52,14 @@
 
 </details>
 
-----
+<details>
+
+  <summary>
+    <a href="https://github.com/Opentrons/opentrons-emulation/wiki/Changelog">Changelog</a>
+  </summary>
+
+</details>
+
 
 # Developer Documentation
  
@@ -118,7 +125,3 @@
   </summary>
 
 </details>
-
-----
-
-[Changelog](https://github.com/Opentrons/opentrons-emulation/wiki/Changelog)
