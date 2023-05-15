@@ -1,21 +1,46 @@
-# Table of Contents
+# User Documentation
+<details>
+  <summary> 
+    <a href="https://github.com/Opentrons/opentrons-emulation/wiki">Home</a>
+  </summary>
 
-- [Home](https://github.com/Opentrons/opentrons-emulation/wiki)
-  - [What is an Emulator?](https://github.com/Opentrons/opentrons-emulation/wiki#what-is-an-emulator)
-  - [How do the Opentrons Emulators work?](https://github.com/Opentrons/opentrons-emulation/wiki#how-do-the-opentrons-emulators-work)
-  - [Supported Hardware](https://github.com/Opentrons/opentrons-emulation/wiki#supported-hardware)
-- [Major Version Changes](https://github.com/Opentrons/opentrons-emulation/wiki/Major-Version-Changes)
-  - [v2 -> v3](https://github.com/Opentrons/opentrons-emulation/wiki/Major-Version-Changes#v2---v3)
-    - [Breaking Changes](https://github.com/Opentrons/opentrons-emulation/wiki/Major-Version-Changes#breaking-changes)
-    - [Migration Steps](https://github.com/Opentrons/opentrons-emulation/wiki/Major-Version-Changes#migration-steps)
-  - [v3 -> v4](https://github.com/Opentrons/opentrons-emulation/wiki/Major-Version-Changes#v3---v4)
-    - [Breaking Changes](https://github.com/Opentrons/opentrons-emulation/wiki/Major-Version-Changes#breaking-changes-1)
-    - [Migration Steps](https://github.com/Opentrons/opentrons-emulation/wiki/Major-Version-Changes#migration-steps-1)
-    - [Example](https://github.com/Opentrons/opentrons-emulation/wiki/Major-Version-Changes#example)
-- [Installation](https://github.com/Opentrons/opentrons-emulation/wiki/Installation)
-    - [Basic (VSCode Dev Container)](https://github.com/Opentrons/opentrons-emulation/wiki/Installation#basic-vscode-dev-container)
-    - [Advanced (pyenv, poetry, make, local docker)](https://github.com/Opentrons/opentrons-emulation/wiki/Installation#advanced-pyenv-poetry-make-local-docker)
-- [Interacting with opentrons emulation](https://github.com/Opentrons/opentrons-emulation/wiki/Interacting-with-opentrons-emulation)
+- [What is an Emulator?](https://github.com/Opentrons/opentrons-emulation/wiki#what-is-an-emulator)
+- [How do the Opentrons Emulators work?](https://github.com/Opentrons/opentrons-emulation/wiki#how-do-the-opentrons-emulators-work)
+- [Supported Hardware](https://github.com/Opentrons/opentrons-emulation/wiki#supported-hardware)
+
+</details>
+
+<details>
+  <summary>
+    <a href="https://github.com/Opentrons/opentrons-emulation/wiki/Major-Version-Changes"> Major Version Changes </a>
+  </summary>
+
+- [v2 -> v3](https://github.com/Opentrons/opentrons-emulation/wiki/Major-Version-Changes#v2---v3)
+  - [Breaking Changes](https://github.com/Opentrons/opentrons-emulation/wiki/Major-Version-Changes#breaking-changes)
+  - [Migration Steps](https://github.com/Opentrons/opentrons-emulation/wiki/Major-Version-Changes#migration-steps)
+- [v3 -> v4](https://github.com/Opentrons/opentrons-emulation/wiki/Major-Version-Changes#v3---v4)
+  - [Breaking Changes](https://github.com/Opentrons/opentrons-emulation/wiki/Major-Version-Changes#breaking-changes-1)
+  - [Migration Steps](https://github.com/Opentrons/opentrons-emulation/wiki/Major-Version-Changes#migration-steps-1)
+  - [Example](https://github.com/Opentrons/opentrons-emulation/wiki/Major-Version-Changes#example)
+
+</details>
+
+<details>
+  <summary> 
+    <a href="https://github.com/Opentrons/opentrons-emulation/wiki/Installation">Installation</a> 
+  </summary>
+
+- [Basic (VSCode Dev Container)](https://github.com/Opentrons/opentrons-emulation/wiki/Installation#basic-vscode-dev-container)
+- [Advanced (pyenv, poetry, make, local docker)](https://github.com/Opentrons/opentrons-emulation/wiki/Installation#advanced-pyenv-poetry-make-local-docker)
+
+</details>
+
+<details>
+
+  <summary>
+    <a href="https://github.com/Opentrons/opentrons-emulation/wiki/Interacting-with-opentrons-emulation">Interacting with opentrons emulation</a>
+  </summary>
+
   - [Configuration](https://github.com/Opentrons/opentrons-emulation/wiki/Interacting-with-opentrons-emulation#configuration)
     - [Capabilities](https://github.com/Opentrons/opentrons-emulation/wiki/Interacting-with-opentrons-emulation#capabilities)
     - [Limitations](https://github.com/Opentrons/opentrons-emulation/wiki/Interacting-with-opentrons-emulation#limitations)
@@ -24,14 +49,76 @@
     - [Source Build](https://github.com/Opentrons/opentrons-emulation/wiki/Interacting-with-opentrons-emulation#source-build)
   - [Running](https://github.com/Opentrons/opentrons-emulation/wiki/Interacting-with-opentrons-emulation#running)
     - [Attached/Detached](https://github.com/Opentrons/opentrons-emulation/wiki/Interacting-with-opentrons-emulation#attacheddetached)
-- [Changelog](https://github.com/Opentrons/opentrons-emulation/wiki/Changelog)
-- Development Resources
-  - [Dockerfile Architecture](https://github.com/Opentrons/opentrons-emulation/wiki/Dockerfile-Architecture)
-  - [Dockerfile Development Tools](https://github.com/Opentrons/opentrons-emulation/wiki/Dockerfile-Development-Tools)
-  - [Source Code Builder Paradigms & Architecture](https://github.com/Opentrons/opentrons-emulation/wiki/Source-Code-Builder-Paradigms-&-Architecture)
-  - [Github Actions](https://github.com/Opentrons/opentrons-emulation/wiki/Github-Action-Docs)
-  - [Releasing](https://github.com/Opentrons/opentrons-emulation/wiki/Releasing)
-  - [CAN Monitoring](https://github.com/Opentrons/opentrons-emulation/wiki/CAN-Monitoring)
-  - [E2E Testing Docs](https://github.com/Opentrons/opentrons-emulation/wiki/E2E-Testing-Docs)
-  - [Service Builder Architecture](https://github.com/Opentrons/opentrons-emulation/wiki/Service-Builder-Architecture)
-  - [Overall System Architecture](https://github.com/Opentrons/opentrons-emulation/wiki/Overall-System-Architecture)
+
+</details>
+
+----
+
+# Developer Documentation
+ 
+<details>
+  <summary>
+    <a href="https://github.com/Opentrons/opentrons-emulation/wiki/Dockerfile-Architecture">Dockerfile Architecture</a>
+  </summary>
+
+</details>
+
+<details>
+  <summary>
+    <a href="https://github.com/Opentrons/opentrons-emulation/wiki/Dockerfile-Development-Tools">Dockerfile Development Tools</a>
+  </summary>
+
+</details>
+
+<details>
+  <summary>
+    <a href="https://github.com/Opentrons/opentrons-emulation/wiki/Source-Code-Builder-Paradigms-&-Architecture">Source Code Builder Paradigms & Architecture</a>
+  </summary>
+
+</details>
+
+<details>
+  <summary>
+    <a href="https://github.com/Opentrons/opentrons-emulation/wiki/Github-Action-Docs">Github Actions</a>
+  </summary>
+
+</details>
+
+<details>
+  <summary>
+    <a href="https://github.com/Opentrons/opentrons-emulation/wiki/Releasing">Releasing</a>
+  </summary>
+
+</details>
+
+<details>
+  <summary>
+    <a href="https://github.com/Opentrons/opentrons-emulation/wiki/CAN-Monitoring">CAN Monitoring</a>
+  </summary>
+
+</details>
+
+<details>
+  <summary>
+    <a href="https://github.com/Opentrons/opentrons-emulation/wiki/E2E-Testing-Docs">E2E Testing Docs</a>
+  </summary>
+
+</details>
+
+<details>
+  <summary>
+    <a href="https://github.com/Opentrons/opentrons-emulation/wiki/Service-Builder-Architecture">Service Builder Architecture</a>
+  </summary>
+
+</details>
+
+<details>
+  <summary>
+    <a href="https://github.com/Opentrons/opentrons-emulation/wiki/Overall-System-Architecture">Overall System Architecture</a>
+  </summary>
+
+</details>
+
+----
+
+[Changelog](https://github.com/Opentrons/opentrons-emulation/wiki/Changelog)
