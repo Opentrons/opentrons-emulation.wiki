@@ -1,5 +1,3 @@
-# opentrons-emulation YAML Configuration File
-
 Emulated systems are defined by a [YAML](https://en.wikipedia.org/wiki/YAML) type configuration file.
 
 The configuration file is broken down into 3 blocks:
@@ -54,7 +52,6 @@ The `robot` block is a singular block that enables you to create either an OT-2 
 The `modules` block is a list module blocks, where each item in the list creates an emulated module.
 
 All Opentrons modules are available to be emulated. But what emulation level they can use differs from module to module.
-
 
 |     Module Name      | Configuration File Value | Supports Firmware Emulation | Supports Hardware Emulation |
 |:--------------------:|:------------------------:|:---------------------------:|:---------------------------:|
@@ -118,13 +115,225 @@ to pull source code from. The 3 fields are:
 - ot3-firmware-source
 - opentrons-modules-source
 
-Each field supports the same value options:
+## Configuration File Field Reference
 
-- latest
-- \<commit-id>
-- \<local-repo-folder-path>
+### system-unique-id
 
-## Configuration fields are required to be in kebab-case
+`Optional`
+
+**Description:**
+
+`system-unique-id` is used to differentiate multiple emulation systems running on the same host.
+The value of this field is prepended to all Docker container, volume, and network names.
+
+**Expected Value Type:**
+
+string
+
+**Quirks:**
+
+- Can only contain, upper and lower case letters, numbers and dashes
+- Minimum length of 1 character
+- Regex `^[A-Za-z0-9-]+$`
+
+### id
+
+`Required`
+
+**Description:**
+
+`id` is used to create names for the Docker Containers.
+
+**Expected Value Type:**
+
+string
+
+**Quirks:**
+
+Based on what hardware the id is for the value is either:
+
+- Used directly at the container name
+- Used as a portion of the name when generating the container name
+
+### hardware
+
+`Required`
+
+**Description:**
+
+`hardware` is used to specify what type of emulator to create.
+
+Accepted Values:
+
+- heater-shaker-module
+- magnetic-module
+- thermocycler-module
+- temperature-module
+- ot2
+- ot3
+
+**Expected Value Type:**
+
+string
+
+**Quirks:**
+
+- The framework will not accept any values other than the one specified above.
+
+### emulation-level
+
+**Description:**
+
+**Expected Value Type:**
+
+**Quirks:**
+
+### bound-port
+
+**Description:**
+
+**Expected Value Type:**
+
+**Quirks:**
+
+### exposed-port
+
+**Description:**
+
+**Expected Value Type:**
+
+**Quirks:**
+
+### left-pipette
+
+**Description:**
+
+**Expected Value Type:**
+
+**Quirks:**
+
+### right-pipette
+
+**Description:**
+
+**Expected Value Type:**
+
+**Quirks:**
+
+### can-server-bound-port
+
+**Description:**
+
+**Expected Value Type:**
+
+**Quirks:**
+
+### can-server-exposed-port
+
+**Description:**
+
+**Expected Value Type:**
+
+**Quirks:**
+
+### ot3-state-manager-exposed-port
+
+**Description:**
+
+**Expected Value Type:**
+
+**Quirks:**
+
+### lid-temperature
+
+**Description:**
+
+**Expected Value Type:**
+
+**Quirks:**
+
+#### degrees-per-tick
+
+**Description:**
+
+**Expected Value Type:**
+
+**Quirks:**
+
+#### starting
+
+**Description:**
+
+**Expected Value Type:**
+
+**Quirks:**
+
+### plate-temperature
+
+**Description:**
+
+**Expected Value Type:**
+
+**Quirks:**
+
+### rpm
+
+**Description:**
+
+**Expected Value Type:**
+
+**Quirks:**
+
+See rpm Model
+
+### monorepo-source
+
+**Description:**
+
+**Expected Value Type:**
+
+**Quirks:**
+
+### ot3-firmware-source
+
+**Description:**
+
+**Expected Value Type:**
+
+**Quirks:**
+
+### opentrons-modules-source
+
+**Description:**
+
+**Expected Value Type:**
+
+**Quirks:**
+
+### env-vars
+
+**Description:**
+
+**Expected Value Type:**
+
+**Quirks:**
+
+### `temperature` Model
+
+**Description:**
+
+**Expected Value Type:**
+
+**Quirks:**
+
+### `rpm` Model
+
+**Description:**
+
+**Expected Value Type:**
+
+**Quirks:**
+
 
 ## Defining Environment Variables
 
