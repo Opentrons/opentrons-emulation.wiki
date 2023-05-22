@@ -1,5 +1,13 @@
 Emulated systems are defined by a [YAML](https://en.wikipedia.org/wiki/YAML) type configuration file.
 
+## Sample Files
+
+Sample configuration files can be found in the `samples` directory of the project.
+
+If, after reading the documentation, you still need help creating your own, open a ticket in this project.
+
+## Structure
+
 The configuration file is broken down into 3 blocks:
 
 - `robot` block
