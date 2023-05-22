@@ -51,15 +51,6 @@ The `robot` block is a singular block that enables you to create either an OT-2 
 
 The `modules` block is a list module blocks, where each item in the list creates an emulated module.
 
-All Opentrons modules are available to be emulated. But what emulation level they can use differs from module to module.
-
-|     Module Name      | Configuration File Value | Supports Firmware Emulation | Supports Hardware Emulation |
-|:--------------------:|:------------------------:|:---------------------------:|:---------------------------:|
-| Temperature Module   |                          |     :heavy_check_mark:      |                             |
-|   Magnetic Module    |                          |     :heavy_check_mark:      |                             |
-| Thermocycler Module  |                          |     :heavy_check_mark:      |     :heavy_check_mark:      |
-| Heater-Shaker Module |                          |     :heavy_check_mark:      |     :heavy_check_mark:      |
-
 ### Universally Supported Module Fields
 
 > **_Note:_** The following fields will work with any module specification
@@ -115,7 +106,11 @@ to pull source code from. The 3 fields are:
 - ot3-firmware-source
 - opentrons-modules-source
 
-## Configuration File Field Reference
+----
+
+----
+
+## Configuration File Field Reference (Basic Fields)
 
 ### system-unique-id
 
@@ -130,11 +125,17 @@ The value of this field is prepended to all Docker container, volume, and networ
 
 string
 
+**Default Value:**
+
+Empty string
+
 **Quirks:**
 
 - Can only contain, upper and lower case letters, numbers and dashes
 - Minimum length of 1 character
 - Regex `^[A-Za-z0-9-]+$`
+
+----
 
 ### id
 
@@ -148,12 +149,18 @@ string
 
 string
 
+**Default Value:**
+
+None, required to be specified
+
 **Quirks:**
 
 Based on what hardware the id is for the value is either:
 
 - Used directly at the container name
 - Used as a portion of the name when generating the container name
+
+----
 
 ### hardware
 
@@ -176,199 +183,562 @@ Accepted Values:
 
 string
 
+**Default Value:**
+
+None, required to be specified
+
 **Quirks:**
 
 - The framework will not accept any values other than the one specified above.
 
+----
+
 ### emulation-level
+
+`Required`
 
 **Description:**
 
+`emulation-level` is used to specify at what level, in the Opentrons software stack, opentrons-emulation
+should replace with a software model.
+
+Accepted Values:
+
+- firmware
+- hardware
+
+Refer to [Emulation Levels Breakdown](https://github.com/Opentrons/opentrons-emulation/wiki/Configuration-File#emulation-levels-breakdown) to figure out what levels are available to each type of hardware.
+
 **Expected Value Type:**
 
+string
+
+**Default Value:**
+
+None, required to be specified
+
 **Quirks:**
+
+- The framework will not accept any values other than the one specified above.
+- The framework will not accept a value that does not line up with the [Emulation Levels Breakdown]((https://github.com/Opentrons/opentrons-emulation/wiki/Configuration-File#emulation-levels-breakdown)) table.
+
+----
 
 ### bound-port
 
+`Optional`
+
 **Description:**
+
+`bound-port` is the port that one normally connects to the robot with. This is the port that Docker will
+internally connect to. Currently in the `opentrons` repository it is hard-coded to `31950` and should not be changed in emulation.
 
 **Expected Value Type:**
 
+integer
+
+**Default Value:**
+
+39150
+
 **Quirks:**
+
+- Don't specify this
+
+----
 
 ### exposed-port
 
-**Description:**
-
-**Expected Value Type:**
-
-**Quirks:**
-
-### left-pipette
+`Optional`
 
 **Description:**
 
-**Expected Value Type:**
-
-**Quirks:**
-
-### right-pipette
-
-**Description:**
+`exposed-port` is the port that Docker exposes to the host system, allowing you to connect to the
+Docker container. Currently in the Opentrons App it defaults to looking at port `31950` and cannot be
+chaned.
 
 **Expected Value Type:**
 
+integer
+
+**Default Value:**
+
+39150
+
 **Quirks:**
+
+- Don't specify this
+
+----
 
 ### can-server-bound-port
 
+`Optional`
+
 **Description:**
+
+`can-server-bound-port` is the port that the CAN server will utilize.
+This is the port that Docker will connect to internally. This is only necessary to change
+if the port used by the can-server container changes
 
 **Expected Value Type:**
 
+Integer
+
+**Default Value:**
+
+9898
+
 **Quirks:**
+
+None
+
+----
 
 ### can-server-exposed-port
 
+`Optional`
+
 **Description:**
+
+`can-server-exposed-port` is the port that the Docker will expose to the host system.
+This is the port that is utilized when using can-monitoring or sending CAN messages from your host system.
+This is only necessary to change if you have conflicts with the default port.
 
 **Expected Value Type:**
 
+Integer
+
+**Default Value:**
+
+9898
+
 **Quirks:**
+
+None
+
+----
 
 ### ot3-state-manager-exposed-port
 
-**Description:**
-
-**Expected Value Type:**
-
-**Quirks:**
-
-### lid-temperature
+`Optional`
 
 **Description:**
 
-**Expected Value Type:**
-
-**Quirks:**
-
-#### degrees-per-tick
-
-**Description:**
+`ot3-state-manager-exposed-port` is the port that the OT-3 State Manager will expose to the host system.
+This is the port that the ot3-firmware containers will connect to.
 
 **Expected Value Type:**
 
-**Quirks:**
+Integer
 
-#### starting
+**Default Value:**
 
-**Description:**
-
-**Expected Value Type:**
+9999
 
 **Quirks:**
 
-### plate-temperature
+None
 
-**Description:**
-
-**Expected Value Type:**
-
-**Quirks:**
-
-### rpm
-
-**Description:**
-
-**Expected Value Type:**
-
-**Quirks:**
-
-See rpm Model
+----
 
 ### monorepo-source
 
+`Optional`
+
 **Description:**
+
+`monorepo-source` allows you to configure the source of the Opentrons monorepo when building emulation.
+There are 3 options for this value:
+
+- latest: This will pull the latest version of the monorepo from Github
+- \<commit-id> - This will pull the specified commit from Github
+- \<path-to-local-repo> - This will utilize a local copy of the monorepo
 
 **Expected Value Type:**
 
+string
+
+**Default Value:**
+
+latest
+
+>Note: If you want to use the latest version of the monorepo, you can omit this value from your configuration file.
+
 **Quirks:**
+
+- Will throw an error if the specified commit-id or path-to-local-repo is invalid
+- The full sha of the commit-id must be specified
+- An absolute path must be specified for the path-to-local-repo
 
 ### ot3-firmware-source
 
+`Optional`
+
 **Description:**
+
+`ot3-firmware-source` allows you to configure the source of the OT-3 firmware when building emulation.
+There are 3 options for this value:
+
+- latest: This will pull the latest version of ot3-firmware from Github
+- \<commit-id> - This will pull the specified commit from Github
+- \<path-to-local-repo> - This will utilize a local copy of the ot3-firmware repo
 
 **Expected Value Type:**
 
+string
+
+**Default Value:**
+
+latest
+
+>Note: If you want to use the latest version of the ot3-firmware repo, you can omit this value from your configuration file.
+
 **Quirks:**
+
+- Will throw an error if the specified commit-id or path-to-local-repo is invalid
+- The full sha of the commit-id must be specified
+- An absolute path must be specified for the path-to-local-repo
 
 ### opentrons-modules-source
 
-**Description:**
-
-**Expected Value Type:**
-
-**Quirks:**
-
-### env-vars
+`Optional`
 
 **Description:**
 
+`opentrons-modules-source` allows you to configure the source of the opentrons-modules repo when building emulation.
+There are 3 options for this value:
+
+- latest: This will pull the latest version of opentrons-modules from Github
+- \<commit-id> - This will pull the specified commit from Github
+- \<path-to-local-repo> - This will utilize a local copy of the opentrons-modules repo
+
 **Expected Value Type:**
+
+string
+
+**Default Value:**
+
+latest
+
+>Note: If you want to use the latest version of the ot3-firmware repo, you can omit this value from your configuration file.
 
 **Quirks:**
 
-### `temperature` Model
+- Will throw an error if the specified commit-id or path-to-local-repo is invalid
+- The full sha of the commit-id must be specified
+- An absolute path must be specified for the path-to-local-repo
+
+## Configuration File Field Reference (Advanced Fields)
+
+### Environment Variables in Emulation
+
+`opentrons-emulation` supports defining environment variables for any of the containers that it builds.
+
+There are 2 different classifications of environment variables that can be defined:
+
+- Robot Block Environment Variables
+- Module Block Environment Variables
+
+#### Available Robot Block Environment Variables
+
+Robot Block Environment Variables are environment variables that are defined for the robot-server, emulator-proxy, and the robot's firmware emulators. Which firmware environment variables are available depends on the robot model that is being emulated.
+
+##### Universal - Robot Block Environment Variables
+
+These environment variables are available for all robot models.
+
+- robot-server-env-vars
+- emulator-proxy-env-vars
+
+##### OT-2 Only - Robot Block Environment Variables
+
+These environment variables are available only for the OT-2.
+
+- smoothie-env-vars
+
+##### OT-3 Only - Robot Block Environment Variables
+
+These environment variables are available only for the OT-3.
+
+- can-server-env-vars
+- gripper-env-vars
+- gantry-x-env-vars
+- gantry-y-env-vars
+- pipettes-env-vars
+- head-env-vars
+- bootloader-env-vars
+- state-manager-env-vars
+
+#### Defining Robot Block Environment Variables
+
+To define a Robot Block Environment Variable, you must define a block with one of the [Available Robot Block Environment Variables](#available-robot-block-environment-variables) as the key. The values inside the block must be key-value pairs with the environment variable name as the key and the environment variable value as the value.
+
+##### OT-2 Example
+
+```yaml
+robot:
+  id: otie
+  hardware: ot2
+  emulation-level: firmware
+  exposed-port: 31950
+  robot-server-env-vars:
+    SOME_ENV_VAR: "Robots"
+  emulator-proxy-env-vars:
+    SOME_OTHER_ENV_VAR: "are"
+  smoothie-env-vars:
+    YET_ANOTHER_ENV_VAR: "my friends"
+```
+
+##### OT-3 Example
+
+```yaml
+robot:
+  id: otie
+  hardware: ot3
+  emulation-level: hardware
+  exposed-port: 31950
+  robot-server-env-vars:
+    ROBOT-SERVER_ENV_VAR: "Robots"
+  emulator-proxy-env-vars:
+    EMULATOR-PROXY_ENV_VAR: "are"
+  can-server-env-vars:
+    CAN-SERVER_ENV_VAR: "not"
+  gripper-env-vars:
+    GRIPPER_ENV_VAR: "going"
+  gantry-x-env-vars:
+    GANTRY-X_ENV_VAR: "to"
+  gantry-y-env-vars:
+    GANTRY-Y_ENV_VAR: "take"
+  pipettes-env-vars:
+    PIPETTES_ENV_VAR: "over"
+  head-env-vars:
+    HEAD_ENV_VAR: "the"
+  bootloader-env-vars:
+    BOOTLOADER_ENV_VAR: "world"
+  state-manager-env-vars:
+    STATE-MANAGER_ENV_VAR: "yet"
+```
+
+#### Available Module Block Environment Variables
+
+Module Block Environment Variables are defined per-module with the key `module-env-vars`
+
+##### Defining Module Block Environment Variables
+
+To define a Module Block Environment Variable, you must define a block with `module-env-vars` as the key. The values inside the block must be key-value pairs with the environment variable name as the key and the environment variable value as the value.
+
+##### Example
+
+```yaml
+robot:
+  id: otie
+  hardware: ot2
+  emulation-level: firmware
+  exposed-port: 31950
+modules:
+  - id: temp
+    hardware: temperature-module
+    emulation-level: firmware
+    module-env-vars:
+      MODULE_ENV_VAR: "I'm a temperature module"
+  - id: mag
+    hardware: magnetic-module
+    emulation-level: firmware
+    module-env-vars:
+      MODULE_ENV_VAR: "I'm a magnetic module"
+  - id: thermo
+    hardware: thermocycler-module
+    emulation-level: hardware
+    module-env-vars:
+      MODULE_ENV_VAR: "I'm a thermocycler module"
+  - id: hs
+    hardware: heater-shaker-module
+    emulation-level: hardware
+    module-env-vars:
+      MODULE_ENV_VAR: "I'm a heater-shaker module"
+```
+
+### Hardware Specific Attributes
+
+`opentrons-emulation` supports attributes that are specific to the hardware that is being emulated. These attributes are defined in the `hardware-specific-attributes` block.
+
+There are 2 different classifications of hardware specific attributes that can be defined:
+
+- Emulator Behavior Models
+- Pipette Specification
+
+#### Emulator Behavior Models
+
+##### `temperature` Model
+
+The `temperature` model is used to control the behavior of the any module that has a temperature control system. This includes the Temperature Module, Thermocycler Module, and Heater-Shaker Module.
+
+The model contains 2 configurable values: 
+
+- starting - The start temperature of the module in degrees Celsius.
+- degrees-per-tick - The number of degrees Celsius that the module will change per tick (second). When heating
+the value will go up by `degrees-per-tick`. When cooling the value will go down by `degrees-per-tick`.
+
+###### Temperature Module Temperature Example
+
+```yaml
+modules:
+  - id: temp
+    hardware: temperature-module
+    emulation-level: firmware
+    hardware-specific-attributes:
+      temperature:
+        starting: 25
+        degrees-per-tick: 1
+```
+
+###### Thermocycler Module Temperature Example
+
+Since the Thermocycler has 2 heating sources, the lid and the plate, the `temperature` model is differentiated into: `lid-temperature` and `plate-temperature`. Both have the same configurable values as the `temperature` model.
+
+```yaml
+modules:
+  - id: thermo
+    hardware: thermocycler-module
+    emulation-level: hardware
+    hardware-specific-attributes:
+      lid-temperature:
+        starting: 25
+        degrees-per-tick: 1
+      plate-temperature:
+        starting: 25
+        degrees-per-tick: 1
+```
+
+###### Heater-Shaker Module Temperature Example
+
+```yaml
+modules:
+  - id: hs
+    hardware: heater-shaker-module
+    emulation-level: hardware
+    hardware-specific-attributes:
+      temperature:
+        starting: 25
+        degrees-per-tick: 1
+```
+
+
+##### `rpm` Model
+
+The `rpm` model is used to control the behavior of the any module that has a motor. At this time this is only the Heater-Shaker Module.
+
+The model contains 2 configurable values:
+
+- starting - The start RPM of the module.
+- rpm-per-tick - The number of RPM that the module will change per tick (second). When increasing the value will go up by `rpm-per-tick`. When decreasing the value will go down by `rpm-per-tick`.
+
+###### Heater-Shaker Module RPM Example
+
+```yaml
+modules:
+  - id: hs
+    hardware: heater-shaker-module
+    emulation-level: hardware
+    hardware-specific-attributes:
+      rpm:
+        starting: 0
+        rpm-per-tick: 50
+```
+
+#### Pipette Specification
+
+### left-pipette / right-pipette
+
+`Optional`
 
 **Description:**
 
-**Expected Value Type:**
-
-**Quirks:**
-
-### `rpm` Model
-
-**Description:**
+`left-pipette` and `right-pipette` specify, on the OT-2, what pipette to emulate for the given side
 
 **Expected Value Type:**
 
-**Quirks:**
+YAML Block
 
+It is specified in the format of:
 
-## Defining Environment Variables
+```yaml
+  hardware-specific-attributes:
+    left-pipette:
+      model: <pipette-model-string>
+      id: <pipette-id-string>
+    right-pipette:
+      model: <pipette-model-string>
+      id:  <pipette-id-string>
+```
 
-<!-- ## Required Fields
+**Default Value:**
 
-- id - The name of the robot container. Must be lowercase, alphanumeric, and only use dashes 
-- hardware - The type of robot to create. Either `ot2` or `ot3`
-- emulation-level - The level at which you want to emulate. This will always be `firmware` for the robot block
+```yaml
+  hardware-specific-attributes:
+    left-pipette:
+      model: p20_single_v2.0
+      id: P20SV202020070101
+    right-pipette:
+      model: p20_single_v2.0
+      id: P20SV202020070101
+```
 
-## Optional Fields
+**Valid Pipette Models:**
 
-- bound-port - The port in which the robot-server should listen on. Currently, this is required to be `31950` and is hard-coded
-- exposed-port - The port in which you access the robot-server on your host machine
-- robot-server-env-vars - Environment variables to add to the robot-server during run time. 
-    See the Defining Environment Variables for more information.
-- emulator-proxy-env-vars - Environment variables to add to the emulator-proxy during run time. 
-    See the Defining Environment Variables for more information.
+**P10 Single V1:**
+`p10_single_v1` `p10_single_v1.3` `p10_single_v1.4` `p10_single_v1.5`
 
-## OT-2 Optional Fields
+**P10 Multi V1:**
+`p10_multi_v1` `p10_multi_v1.3` `p10_multi_v1.4` `p10_multi_v1.5` `p10_multi_v1.6`
 
-- hardware-specific-attributes
-  - left-pipette - Define pipette model for left pipette
-  - right-pipette - Define pipette model for right pipette
-- smoothie-env-vars - See the Defining Environment Variables for more information.
+**P50 Single V1:**
+`p50_single_v1` `p50_single_v1.3` `p50_single_v1.4` `p50_single_v1.5`
 
-## OT-3 (Flex) Optional Fields
+**P50 Single V1:**
+`p50_multi_v1` `p50_multi_v1.3` `p50_multi_v1.4` `p50_multi_v1.5`
 
-- can-server-bound-port - The port in which the can-server should listen on. Currently, this is required to be `31950` and is hard-coded
-- can-server-exposed-port - The port in which you access the can-server on your host machine
-- ot3-state-manager-exposed-port - The port in which you access the ot3-state-manager on your host machine
-- can-server-env-vars -  See the Defining Environment Variables for more information.
-- gripper-env-vars -  See the Defining Environment Variables for more information.
-- gantry-x-env-vars -  See the Defining Environment Variables for more information.
-- gantry-y-env-vars -  See the Defining Environment Variables for more information.
-- pipettes-env-vars -  See the Defining Environment Variables for more information.
-- head-env-vars -  See the Defining Environment Variables for more information.
-- bootloader-env-vars -  See the Defining Environment Variables for more information.
-- state-manager-env-vars -  See the Defining Environment Variables for more information. -->
+**P300 Single V1:**
+`p300_single_v1` `p300_single_v1.3` `p300_single_v1.4` `p300_single_v1.5`
+
+**P300 Multi V1:**
+`p300_multi_v1` `p300_multi_v1.3` `p300_multi_v1.4` `p300_multi_v1.5`
+
+**Version 2 Pipette Models**
+
+**P20 Single V2:**
+`p20_single_v2.0` `p20_single_v2.1` `p20_single_v2.2`
+
+**P20 Single V2:**
+`p20_multi_v2.0` `p20_multi_v2.1`
+
+**P300 Single V2:**
+`p300_single_v2.0` `p300_single_v2.1`
+
+**P300 Multi V2:**
+`p300_multi_v2.0` `p300_multi_v2.1`
+
+**P1000 Single V1:**
+`p1000_single_v1` `p1000_single_v1.3` `p1000_single_v1.4` `p1000_single_v1.5`
+
+**P1000 Single V2:**
+`p1000_single_v2.0` `p1000_single_v2.1` `p1000_single_v2.2`
+
+**Version 3 Pipette Models**
+
+**P1000 Single V3:**
+`p20_single_v3.0` `p300_single_v3.0` `p1000_single_v3.0`
+
+----
+
+### Emulation Levels Breakdown
+
+|    Hardware Name     | Configuration File Value | Supports Firmware Emulation | Supports Hardware Emulation |
+|:--------------------:|:------------------------:|:---------------------------:|:---------------------------:|
+| OT-2                 | ot2                      | :heavy_check_mark:          |                             |
+| OT-3                 | ot3                      |                             | :heavy_check_mark:          |
+| Temperature Module   | temperature-module       | :heavy_check_mark:          |                             |
+| Magnetic Module      | magnetic-module          | :heavy_check_mark:          |                             |
+| Thermocycler Module  | thermocycler-module      | :heavy_check_mark:          | :heavy_check_mark:          |
+| Heater-Shaker Module | heater-shaker-module     | :heavy_check_mark:          | :heavy_check_mark:          |
