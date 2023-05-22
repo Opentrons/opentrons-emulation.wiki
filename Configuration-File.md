@@ -649,8 +649,6 @@ modules:
 
 #### Pipette Specification
 
-### left-pipette / right-pipette
-
 `Optional`
 
 **Description:**
