@@ -1,6 +1,43 @@
-# Basic Setup (VSCode Dev Container)
+# Devcontainer
 
-TODO: Josh
+```txt
+We recommend the devcontainer for the most automated and least invasive setup.  
+With Docker and VSCode installed on any platform,
+you are only a few steps away from emulating an OT2 or Flex.
+The emulator brought up in these instructions
+uses the default branches of the code repositories
+in the Opentrons Robot ecosystem.
+```
+
+## Devcontainer setup
+
+1. [Install Docker](#docker)
+1. [Install Visual Studio Code (VSCode)](https://code.visualstudio.com/Download)
+1. Click this badge to prompt your local VSCode installation to open this repository in a devcontainer locally on your machine
+    1. [![Open in VSCode Remote - Containers](https://img.shields.io/static/v1?label=Remote%20-%20Containers&message=Open&color=blue&logo=visualstudiocode)](https://vscode.dev/redirect?url=vscode://ms-vscode-remote.remote-containers/cloneInVolume?url=https://github.com/Opentrons/opentrons-emulation)
+
+> It will take some minutes to build the devcontainer.
+> Click the `Starting Dev Container (show log)` alert at the bottom
+> right to watch the progress.
+
+### Still building...
+
+![Still building](https://user-images.githubusercontent.com/502770/194160391-b4113217-1357-44a5-adf2-82c46abb1bbb.png)
+
+### Done!
+
+![Done building](https://user-images.githubusercontent.com/502770/194160726-8e2063b2-124d-4029-ab48-600cf845d175.png)
+
+### Steps to build and start the emulator once in the devcontainer
+
+1. Open a fresh terminal in VSCode
+1. Enter the command `make ot2` or `make flex`
+1. Wait until the emulator is up
+1. Open another new terminal in VSCode
+1. Enter the command `make check-emulation` to validate the robot is reachable
+1. Open the Opentrons application and 
+1. To shut down the emulated robot go back to the terminal where you entered  `make ot2` or `make ot3`
+   1. Click where logs are scrolling and press `ctrl` and `c` at the same time.
 
 # Advanced Setup (pyenv, poetry, make, local docker)
 
