@@ -26,7 +26,7 @@ this level, the hardware is also theoretically emulated as well.
 Hardware Emulation replaces the hardware itself with a software model and the firmware interacts with the model.
 
 Each piece of hardware you emulate in your system will require you to specify whether you are using `firmware` level
-emulation or `hardware` level emulation. See [emulation-level](https://github.com/Opentrons/opentrons-emulation/wiki/Configuration-File#emulation-level) for a mapping of hardware to emulation
+emulation or `hardware` level emulation. See [emulation-level](https://github.com/Opentrons/opentrons-emulation/wiki/Configuration-File#emulation-levels-breakdown) for a mapping of hardware to emulation
 level.
 
 ## Supported Hardware
