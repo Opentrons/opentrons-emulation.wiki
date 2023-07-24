@@ -8,11 +8,12 @@ If, after reading the documentation, you still need help creating your own, open
 
 ## Structure
 
-The configuration file is broken down into 3 blocks:
+The configuration file is broken down into 4 blocks:
 
 - `robot` block
 - `modules` block
 - `<repo>-source` blocks
+- `extra-mounts` block
 
 ## `robot` Block
 
@@ -113,6 +114,12 @@ to pull source code from. The 3 fields are:
 - monorepo-source
 - ot3-firmware-source
 - opentrons-modules-source
+
+## `extra-mounts` Blocks
+
+> **_Note:_** This block works exactly the same on an OT-2 or Flex.
+
+The `extra-mounts` block allows you to specify files and/or folders you want to add from your host system into a container
 
 ----
 
@@ -748,3 +755,107 @@ It is specified in the format of:
 | Magnetic Module      | magnetic-module          | :heavy_check_mark:          |                             |
 | Thermocycler Module  | thermocycler-module      | :heavy_check_mark:          | :heavy_check_mark:          |
 | Heater-Shaker Module | heater-shaker-module     | :heavy_check_mark:          | :heavy_check_mark:          |
+
+
+### Extra Mounts Specfication
+
+Extra mounts are specified by using the `extra-mounts` field. This field is a list of objects. It is formatted as follows:
+```yaml
+extra-mounts:
+  - container-names: [container, names, to, add, mount, to]
+    host-path: /host/path
+    container-path: /container/path
+```
+
+To create a valid extra-mount object the following conditions must be met:
+
+1. All names inside of `container-names` must map to valid Docker Container in system
+1. `host-path` must be an existing path on your local machine
+
+#### Map File
+
+To map a file (dev.env) into containers (otie and ot3-state-manager) do the following
+
+1. Create file on host sytem
+1. Verify the `extra-mounts` block is added at the top level of the yaml file
+1. Add an entry to the `extra-mounts` block
+1. For the `container-names` field specify `[otie, ot3-state-manager]`
+1. For the `host-path` field specify the absolute path to `dev.env`
+1. For the `container-path` field specify an absolute path of where you want the file to be created
+  1. Note you can map the file to a different name inside the container by changing the name of the mapped file in this field. See below for example
+
+**Example:**
+
+```yaml
+robot:
+  id: otie
+  hardware: ot3
+  emulation-level: hardware
+
+extra-mounts:
+  - container-names: [otie, ot3-state-manager]
+    host-path: /home/dmaggio/Documents/dev.env
+    container-path: /dev.env
+```
+
+**Example (File mapped to different name inside container):**
+
+```yaml
+robot:
+  id: otie
+  hardware: ot3
+  emulation-level: hardware
+
+extra-mounts:
+  - container-names: [otie, ot3-state-manager]
+    host-path: /home/dmaggio/Documents/dev.env
+    container-path: /.env
+```
+
+#### Map Folder
+
+Building off of the previous example, to map a folder (protocols) into containers (otie) do the following
+
+1. Create folder on host sytem
+1. Add an entry to the `extra-mounts` block
+1. For the `container-names` field specify `[otie]`
+1. For the `host-path` field specify the absolute path to the `protocols` folder
+1. For the `container-path` field specify an absolute path of where you want the folder to be created
+  1. Note you can map the folder to a different name inside the container by changing the name of the mapped folder in this field. See below for example
+
+**Example:**
+
+```yaml
+robot:
+  id: otie
+  hardware: ot3
+  emulation-level: hardware
+
+extra-mounts:
+  - container-names: [otie, ot3-state-manager]
+    host-path: /home/dmaggio/Documents/dev.env
+    container-path: /dev.env
+
+  - container-names: [otie]
+    host-path: /home/dmaggio/Desktop/protocols/
+    container-path: /protocols
+```
+
+**Example (File mapped to different name inside container):**
+
+```yaml
+robot:
+  id: otie
+  hardware: ot3
+  emulation-level: hardware
+
+extra-mounts:
+  - container-names: [otie, ot3-state-manager]
+    host-path: /home/derek-maggio/Documents/dev.env
+    container-path: /.env
+
+  - container-names: [otie]
+    host-path: /home/dmaggio/Desktop/protocols/
+    container-path: /testing-protocols
+```
+
